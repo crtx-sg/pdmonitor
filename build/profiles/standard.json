@@ -1,0 +1,12 @@
+{
+  "profile": "standard",
+  "comment": [
+    "13.2.4: openSMILE, Essentia. Default shipping build for v1.",
+    "Both are 'planned': neither has cleared the 13.2.2 licence determination and neither is",
+    "vendored yet (slice 7). Until then the acoustic capability is absent at runtime, which is",
+    "the honest state -- not a stub that returns values."
+  ],
+  "parameters": {
+    "B-03": { "value": "essentia", "library": "essentia", "state": "planned", "pinnedTag": null, "source": "13.2.4; 8.4.1" }
+  }
+}

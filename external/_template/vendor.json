@@ -1,0 +1,11 @@
+{
+  "library": "",
+  "comment": [
+    "Read by tools/vendor-boundary. Everything listed here is forbidden outside",
+    "features/adapters and external/ (DEP-1).",
+    "header_prefixes: include paths this library exposes, e.g. 'smileapi/'.",
+    "jvm_packages: Java/Kotlin packages it publishes, if any."
+  ],
+  "header_prefixes": [],
+  "jvm_packages": []
+}

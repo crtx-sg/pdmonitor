@@ -1,0 +1,17 @@
+{
+  "profile": "standard+face",
+  "comment": [
+    "13.2.4: standard plus a facial AU library. v1.1.",
+    "B-07 camera capture would also have to move to 'in' for this profile to mean anything;",
+    "21.2 B-07 says out for the entire MVP and does not state the v1.1 value, so it is not set",
+    "here. Resolve it in the register, not in this file."
+  ],
+  "gated": {
+    "reason": "facial module is gated on the 13.2.2 licence determination and on open clinical questions",
+    "references": ["13.2.4", "13.2.2", "Q7", "Q8", "docs/00-decisions.md 20.2"]
+  },
+  "parameters": {
+    "B-03": { "value": "essentia", "library": "essentia", "state": "planned", "pinnedTag": null, "source": "13.2.4" },
+    "B-04": { "value": "present", "library": "mediapipe-face-landmarker", "state": "planned", "pinnedTag": null, "source": "13.2.4; C-37 recommends MediaPipe over OpenFace" }
+  }
+}

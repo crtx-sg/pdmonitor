@@ -1,0 +1,13 @@
+{
+  "profile": "lean",
+  "comment": [
+    "13.2.4: openSMILE core only. Minimum viable on-device battery, smallest binary,",
+    "no camera and no ASR native code present."
+  ],
+  "parameters": {
+    "B-03": { "value": "none", "state": "absent", "source": "13.2.4 (lean: openSMILE core only)" },
+    "B-04": { "value": "absent", "state": "absent", "source": "13.2.4" },
+    "B-05": { "value": "absent", "state": "absent", "source": "13.2.4 (no ASR native code)" },
+    "B-07": { "value": "out", "source": "13.2.4 (no camera native code)" }
+  }
+}

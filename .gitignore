@@ -1,0 +1,57 @@
+# Gradle
+.gradle/
+.gradle-out/
+local.properties
+.kotlin/
+
+# Module build output.
+#
+# Deliberately not a blanket `build/` rule. The repo-root build/ holds source-controlled profiles
+# and NDK toolchains (13.2.3), and each vendored library's external/<lib>/build/ holds its build
+# scripts. Both would be swallowed by the usual pattern.
+/app/build/
+/core/build/
+/sensing/build/
+/features/api/build/
+/features/adapters/*/build/
+/build-logic/build/
+/build-logic/.gradle/
+
+# AGP native build output (external/<lib>/build/ holds build scripts and stays tracked).
+.cxx/
+
+# Packaged artifacts. Normally inside a module build/, but not when a release task is pointed
+# elsewhere.
+*.apk
+*.aab
+*.apks
+
+# Signing material. Never in the repo: B-13 is a commercial closed-source distribution target.
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+
+# Profiling and crash dumps. These can contain patient data lifted straight out of process
+# memory, so they never leave the device they were captured on (14.3).
+captures/
+*.hprof
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# Python tooling
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Boundary check output. CI writes this at the repo root.
+/boundary-report.json
+
+# OS
+.DS_Store

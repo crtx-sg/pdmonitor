@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "comment": [
+    "Structural enforcement of DEP-1, DEP-4 and the module boundaries in docs/13-architecture.md",
+    "13.2.3 and 13.2.5. Run by Gradle (checkVendorBoundary, which every compile task depends on)",
+    "and by CI.",
+    "",
+    "Two independent detections back DEP-1. The path rule -- an include that resolves into",
+    "external/ -- needs no registry and cannot be evaded by renaming. The signature rules catch",
+    "the case where a vendor's headers are on the include path by some other route. Each vendored",
+    "library declares its own signatures in external/<library>/vendor.json; the seed list below",
+    "covers the libraries named in docs/08-biomarkers.md 8.4 before they are vendored."
+  ],
+
+  "excluded_dirs": [".git", ".gradle", ".gradle-out", ".idea", "node_modules", "__pycache__", ".venv", "docs"],
+  "excluded_module_build_dirs": true,
+  "scan_roots": ["app", "core", "sensing", "features", "external", "build-logic", "config", "tools"],
+
+  "zones": [
+    { "id": "external",         "prefix": "external",          "vendor_access": "allowed" },
+    { "id": "features/adapters","prefix": "features/adapters", "vendor_access": "allowed" },
+    { "id": "app",              "prefix": "app",               "vendor_access": "forbidden" },
+    { "id": "core",             "prefix": "core",              "vendor_access": "forbidden" },
+    { "id": "sensing",          "prefix": "sensing",           "vendor_access": "forbidden" },
+    { "id": "features/api",     "prefix": "features/api",      "vendor_access": "forbidden" },
+    { "id": "build-logic",      "prefix": "build-logic",       "vendor_access": "forbidden" },
+    { "id": "tools",            "prefix": "tools",             "vendor_access": "exempt" },
+    { "id": "config",           "prefix": "config",            "vendor_access": "forbidden" }
+  ],
+  "default_vendor_access": "forbidden",
+
+  "native_extensions": [".c", ".cc", ".cpp", ".cxx", ".h", ".hh", ".hpp", ".hxx", ".m", ".mm"],
+  "jvm_extensions": [".kt", ".kts", ".java"],
+  "cmake_files": ["CMakeLists.txt"],
+  "cmake_extensions": [".cmake"],
+
+  "adapter_package_prefix": "com.pdmonitor.features.adapters",
+
+  "vendor_signature_seeds": [
+    { "library": "opensmile",   "header_prefixes": ["smileapi/", "opensmile/", "smileCommon"], "jvm_packages": ["com.audeering.opensmile"] },
+    { "library": "essentia",    "header_prefixes": ["essentia/"],                              "jvm_packages": ["com.essentia"] },
+    { "library": "praat",       "header_prefixes": ["praat/", "sys/praat"],                    "jvm_packages": [] },
+    { "library": "whisper-cpp", "header_prefixes": ["whisper.h", "ggml.h", "ggml/"],           "jvm_packages": ["com.whispercpp"] },
+    { "library": "silero-vad",  "header_prefixes": ["silero/"],                                "jvm_packages": [] },
+    { "library": "webrtc-vad",  "header_prefixes": ["webrtc/", "common_audio/vad"],            "jvm_packages": ["org.webrtc"] },
+    { "library": "mediapipe",   "header_prefixes": ["mediapipe/"],                             "jvm_packages": ["com.google.mediapipe"] },
+    { "library": "openface",    "header_prefixes": ["OpenFace/", "LandmarkDetector"],          "jvm_packages": [] }
+  ],
+
+  "module_dependencies": {
+    ":app":                  { "allow": [":core", ":features:api", ":sensing"], "runtime_only": [":features:adapters:*"] },
+    ":core":                 { "allow": [":features:api"] },
+    ":sensing":              { "allow": [":core", ":features:api"] },
+    ":features:api":         { "allow": [] },
+    ":features:adapters:*":  { "allow": [":features:api", ":external:*"] }
+  },
+
+  "version_catalog": "gradle/libs.versions.toml",
+
+  "external_required_entries": ["upstream", "patches", "build", "LICENSE", "VERSION", "NOTES.md"],
+  "external_version_required_keys": ["upstream_url", "tag", "commit", "sha256", "retrieved"],
+  "external_ignored_dirs": ["_template"]
+}

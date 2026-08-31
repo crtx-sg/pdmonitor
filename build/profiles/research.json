@@ -1,0 +1,13 @@
+{
+  "profile": "research",
+  "comment": [
+    "13.2.4: full toolchain including server-tier tooling. Desktop and offline analysis.",
+    "Never shipped to patients -- B-13 distinguishes it so the DEP-3 licence gate applies the",
+    "research distribution target rather than the commercial one."
+  ],
+  "parameters": {
+    "B-03": { "value": "essentia", "library": "essentia", "state": "planned", "pinnedTag": null, "source": "13.2.4" },
+    "B-05": { "value": "present", "library": "whisper-cpp", "state": "planned", "pinnedTag": null, "source": "13.2.4; 8.4.1 Whisper" },
+    "B-13": { "value": "research", "source": "13.2.4 (never shipped to patients)" }
+  }
+}

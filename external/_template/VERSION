@@ -1,0 +1,9 @@
+# Pinned upstream identity. DEP-4 requires a tag or commit plus a checksum; DEP-5 requires this
+# version to be recoverable from the build artifact that produced a stored feature value.
+# Every key below is required -- tools/vendor-boundary rule EXT-1 checks for them.
+
+upstream_url =
+tag =
+commit =
+sha256 =
+retrieved =

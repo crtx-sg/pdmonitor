@@ -1,0 +1,31 @@
+{
+  "profile": "defaults",
+  "comment": [
+    "Tier-B configuration register, docs/21-configuration.md 21.2. Every B-parameter and its",
+    "register default. Profile files under this directory override only what 13.2.4 determines;",
+    "everything else inherits from here. An override for an id that is not in this file fails the",
+    "build -- if it is not in the register, it is not configurable.",
+    "",
+    "'state' applies to parameters that name a vendored library:",
+    "  planned  - named by 13.2.4 for this profile but not yet under external/. Not compiled in.",
+    "             The capability is absent at runtime; CFG-1 means its surfaces do not render.",
+    "  vendored - external/<library>/VERSION exists and a tag is pinned. Compiled in.",
+    "  absent   - not part of this profile at all."
+  ],
+  "parameters": {
+    "B-01": { "name": "Build profile", "value": "standard", "source": "21.2 B-01; 13.2.4" },
+    "B-02": { "name": "Acoustic feature library", "value": "opensmile", "library": "opensmile", "state": "planned", "pinnedTag": null, "source": "21.2 B-02; 8.4.1" },
+    "B-03": { "name": "Supplementary DSP library", "value": "none", "state": "absent", "source": "21.2 B-03" },
+    "B-04": { "name": "Facial AU library", "value": "absent", "state": "absent", "source": "21.2 B-04" },
+    "B-05": { "name": "On-device ASR", "value": "absent", "state": "absent", "source": "21.2 B-05" },
+    "B-06": { "name": "Server tier support", "value": "in", "source": "21.2 B-06" },
+    "B-07": { "name": "Camera capture support", "value": "out", "source": "21.2 B-07 (out for the entire MVP)" },
+    "B-08": { "name": "Target ABIs", "value": "arm64-v8a,armeabi-v7a", "source": "21.2 B-08" },
+    "B-09": { "name": "Minimum Android API", "value": "29", "source": "21.2 B-09" },
+    "B-10": { "name": "Bundled language packs", "value": "en", "source": "21.2 B-10" },
+    "B-11": { "name": "Bundled passage pool", "value": "en-v1", "source": "21.2 B-11; D2" },
+    "B-12": { "name": "Bundled cognitive item banks", "value": "v1", "source": "21.2 B-12" },
+    "B-13": { "name": "Distribution target", "value": "commercial-closed-source", "source": "21.2 B-13" },
+    "B-14": { "name": "Telemetry/crash SDK", "value": "absent", "source": "21.2 B-14" }
+  }
+}

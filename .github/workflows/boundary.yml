@@ -1,0 +1,36 @@
+name: boundary
+
+# DEP-1 and the module boundaries, checked on every change. Gradle runs the same script through
+# checkVendorBoundary, which every compile task depends on; this job means a pull request cannot
+# reach a build machine with a violation in it.
+#
+# The rest of slice 0's CI -- the DEP-3 licence gate and the DEP-7 SBOM -- is not here yet. It is
+# blocked on the per-library licence determinations against the distribution target (13.2.2, Q14).
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  vendor-boundary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Boundary checker self-tests
+        run: python3 -m unittest discover -s tools/vendor-boundary -t tools/vendor-boundary -v
+
+      - name: Vendor and module boundary
+        run: python3 tools/vendor-boundary/vendor_boundary.py --root . --json boundary-report.json
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vendor-boundary-report
+          path: boundary-report.json
+          if-no-files-found: ignore
